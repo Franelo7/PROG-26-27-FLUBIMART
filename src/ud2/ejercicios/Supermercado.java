@@ -2,9 +2,10 @@ package ud2.ejercicios;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;
+
 /**
  * @author Fran
- * Supermercado
+ *         Supermercado
  */
 public class Supermercado {
     static Scanner sc = new Scanner(System.in);
@@ -27,7 +28,7 @@ public class Supermercado {
         System.out.println("Método de pago:");
         System.out.println("1. Efectivo");
         System.out.println("2. Tarjeta");
-        int n = (int) solicitar();
+        int n = (int) solicitarNumero();
         if (n == 1) {
             pagoEfectivo(importe);
             atenderAOtro();
@@ -44,7 +45,7 @@ public class Supermercado {
     static void pagoEfectivo(double precio) {
 
         System.out.print("Introduce billetes y/o monedas: ");
-        double otorgadoCliente = solicitar();
+        double otorgadoCliente = solicitarNumero();
         if (Math.abs(otorgadoCliente - precio) < 0.001) {
             System.out.printf("Pagado: %.2f euros\nCambio: 0,00 euros\n", otorgadoCliente);
         } else if (otorgadoCliente < precio) {
@@ -60,7 +61,7 @@ public class Supermercado {
 
     private static void atenderAOtro() {
         System.out.println("Atender a otro cliente? 1=SI / 2=NO");
-        int n = (int) solicitar();
+        int n = (int) solicitarNumero();
         if (n == 1) {
             cajaCobro();
         } else {
@@ -113,10 +114,10 @@ public class Supermercado {
         while (noEsCero) {
 
             System.out.print("Introduce el importe: ");
-            importe = solicitar();
+            importe = solicitarNumero();
             if (importe > 0) {
                 System.out.print("Introduce la cantidad: ");
-                cantidad = (int) solicitar();
+                cantidad = (int) solicitarNumero();
                 precio += calculo(importe, cantidad);
             } else {
                 noEsCero = false;
@@ -128,7 +129,7 @@ public class Supermercado {
 
     }
 
-    static double solicitar() {
+    public static double solicitarNumero() {
         try {
             double n = sc.nextDouble();
             sc.nextLine();
@@ -137,7 +138,7 @@ public class Supermercado {
         } catch (InputMismatchException e) {
             System.out.print("ERROR! \nIntroduce valores numéricos!!: ");
             sc.nextLine();
-            return solicitar();
+            return solicitarNumero();
         }
 
     }
