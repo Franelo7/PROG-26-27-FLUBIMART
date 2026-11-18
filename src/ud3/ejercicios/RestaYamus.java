@@ -17,16 +17,15 @@ public class RestaYamus {
 
             System.out.println("Juega un num");
             int num = sc.nextInt();
-
             int invertido = invertir(num);
-        
-            if (num < random ) {
+
+            if (num < anterior) {
 
                 random -= num;
                 random += invertido;
 
-            } else if (num > random) {
-            
+            } else if (num > anterior) {
+
                 random -= invertido;
                 random += num;
 
