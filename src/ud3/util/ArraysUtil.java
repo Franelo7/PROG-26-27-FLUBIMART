@@ -5,13 +5,11 @@ import java.util.Random;
 
 public class ArraysUtil {
     public static void main(String[] args) {
-        int array[] = { 1, 5, 3, 5, 6 };
-        System.out.println(Arrays.toString(array));
-        array = eliminarPorValor(array, 5);
-        System.out.println(Arrays.toString(array));
+        int array[] = { 5, 4, 3, 3, 3, 2, 1 };
+        System.out.println(estaOrdenadoDescendente(array));
     }
 
-    static int[] arrayAleatorio(int n, int rndInicio, int rndFin) {
+    public static int[] arrayAleatorio(int n, int rndInicio, int rndFin) {
         int[] array = new int[n];
         Random rnd = new Random();
         for (int i = 0; i < array.length; i++) {
@@ -106,6 +104,38 @@ public class ArraysUtil {
             }
         }
         return t;
+    }
+
+    static boolean estaOrdenado(int[] t) {
+        int tCopia[] = Arrays.copyOf(t, t.length);
+        int contador = 0;
+        Arrays.sort(tCopia);
+        for (int i : tCopia) {
+            if (tCopia[i - 1] == t[i - 1]) {
+                contador++;
+            }
+        }
+        if (contador == t.length) {
+            return true;
+        }
+        return false;
+    }
+
+    static boolean estaOrdenadoDescendente(int[] t) {
+        int tCopia[] = Arrays.copyOf(t, t.length);
+        int contador = 0;
+        Arrays.sort(tCopia);
+        tCopia = invertirArray(tCopia);
+        for (int i = t.length - 1; i >= 0; i--) {
+            if (tCopia[i] == t[i]) {
+                contador++;
+            }
+        }
+        if (contador == t.length) {
+            return true;
+        }
+        return false;
+
     }
 
 }
