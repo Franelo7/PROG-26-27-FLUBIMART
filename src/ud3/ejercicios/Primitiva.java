@@ -3,7 +3,10 @@ package ud3.ejercicios;
 import java.util.Arrays;
 import java.util.Random;
 
-import ud3.util.ArraysUtil;
+/**
+ * @author Fran
+ *         Primitiva
+ */
 
 public class Primitiva {
     public static void main(String[] args) {
