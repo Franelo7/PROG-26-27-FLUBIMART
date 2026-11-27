@@ -38,7 +38,7 @@ public class Primitiva {
                 }
 
             }
-
+            t[i] = random;
         }
         return t;
     }
