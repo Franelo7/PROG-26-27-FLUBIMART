@@ -1,4 +1,4 @@
-package ud3.ejercicios;
+package ud3.ejercicios.arrays;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

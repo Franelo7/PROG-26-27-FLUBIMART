@@ -1,4 +1,4 @@
-package ud3.ejercicios;
+package ud3.ejercicios.arrays;
 
 import java.util.Random;
 import java.util.Scanner;
